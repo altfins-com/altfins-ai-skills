@@ -27,7 +27,7 @@ In an agent environment that supports skills, invoke it by name and describe the
 Example prompts:
 
 ```text
-Use $altfins-market-researcher to give me the best af command for daily RSI history for BTC in JSON.
+Use $altfins-market-researcher to export daily RSI14 and SMA50 for EUR/USD in one JSON request and estimate the credit cost.
 ```
 
 ```text
@@ -44,7 +44,7 @@ If explicit skill names are not required in your environment, plain-English requ
 
 This skill works best when you include:
 - the data family you want, such as markets, signals, analytics, OHLCV, news, or TUI
-- symbol list if known
+- symbol list and market for each instrument
 - timeframe or date range if relevant
 - desired output format
 - whether you want a one-shot command, dry-run preview, or reusable workflow
@@ -88,6 +88,6 @@ Reusable handoff templates:
 
 ## When to Use Another Skill Instead
 
-Use [README.md](https://github.com/altfins-com/altfins-ai-skills/blob/v1.1.0/altfins-market-analyst/README.md) when the user wants a structured technical analysis rather than command selection.
+Use [README.md](https://github.com/altfins-com/altfins-ai-skills/blob/v1.2.0/altfins-market-analyst/README.md) when the user wants a structured technical analysis rather than command selection.
 
-Use [README.md](https://github.com/altfins-com/altfins-ai-skills/blob/v1.1.0/altfins-query-builder/README.md) when the first job is to turn a vague trading idea into a cleaner structured request before deciding whether CLI is even the right interface.
+Use [README.md](https://github.com/altfins-com/altfins-ai-skills/blob/v1.2.0/altfins-query-builder/README.md) when the first job is to turn a vague trading idea into a cleaner structured request before deciding whether CLI is even the right interface.

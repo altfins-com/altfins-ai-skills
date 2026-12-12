@@ -133,4 +133,8 @@ Reason:
 
 ## Comparing Apple and EUR/USD
 
-“Compare Apple common stock and EUR/USD on daily RSI” maps to catalogue discovery followed by RSI14 history for `CS_AAPL` and `FX_EURUSD`. If the user only says “Apple,” check whether they mean the equity or tokenized exposure and show the catalogue candidates. Carry the UTC window and the daily interval through both queries.
+“Compare Apple common stock and EUR/USD on daily RSI” maps to two daily RSI14 histories in the same UTC window. Resolve Apple as `AAPL` in `STOCKS`. Check the pair in `FOREX` separately. The observed REST service accepted `FX_EURUSD` where `EUR/USD` failed. Confirm the pair in the connected catalogue when using MCP. If the user only says “Apple,” show the equity and tokenized candidates.
+
+## One ticker, two markets
+
+“Compare daily RSI and SMA50 for the Amp token and Ameriprise stock” maps to two requests. Use `AMP` with `CRYPTO` for the first and `AMP` with `STOCKS` for the second. Request `RSI14` and `SMA50` together in each. Keep the market in the join key and label the latest completed session for each instrument.

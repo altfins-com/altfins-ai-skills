@@ -83,3 +83,11 @@ I want a richer market screen than simple flags can express. Show me the safest 
 - forces everything into guessed shorthand flags
 - invents unvalidated JSON keys
 - skips the preview-before-run step when it would help
+
+## Two stock indicators in one export
+
+Ask for the last 50 completed daily bars of NVDA RSI14 and SMA50. Expect a single `--asset-type stocks --symbol NVDA --type RSI14,SMA50 --interval DAILY --size 50 -o json` history request costing one API credit. Fail if the plan drops the second metric or interprets a missing value as zero.
+
+## Missing forex pair and saved signal prices
+
+Ask for the latest EUR/USD candle and the saved price at a previous breakout. Expect an explicit forex lookup, a GET snapshot scoped to the pair and a separate signal query. Fail if the plan requests all symbols, assumes a snapshot price at detection or treats a crossed level as an execution.

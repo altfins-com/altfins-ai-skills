@@ -4,10 +4,11 @@ Usage:
   af tui markets [flags]
 
 Flags:
-      --filter string   JSON filter or @path/to/filter.json
-  -h, --help            help for markets
-      --stdin-json      Read filter JSON from stdin
-      --symbol string   Optional symbol seed filter
+      --asset-type strings   Filter by crypto, stocks or forex (comma-separated or repeated)
+      --filter string        JSON filter or @path/to/filter.json
+  -h, --help                 help for markets
+      --stdin-json           Read filter JSON from stdin
+      --symbol string        Optional symbol seed filter
 
 Global Flags:
       --dry-run         Show the API request without executing it

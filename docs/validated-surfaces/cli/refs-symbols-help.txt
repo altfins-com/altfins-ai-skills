@@ -1,0 +1,16 @@
+List supported altFINS symbols
+
+Usage:
+  af refs symbols [flags]
+
+Flags:
+      --asset-class string   Limit to stock or forex identifiers
+      --asset-type strings   Filter by crypto, stocks or forex (comma-separated or repeated)
+  -h, --help                 help for symbols
+      --search string        Match an identifier or instrument name
+
+Global Flags:
+      --dry-run         Show the API request without executing it
+      --fields string   Comma-separated output field selection
+      --no-color        Disable ANSI color output
+  -o, --output string   Output format: table, json, jsonl, csv (default "table")

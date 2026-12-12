@@ -75,14 +75,18 @@ The output mode should match the user's actual need, not just the amount of avai
 
 ## Cross-market evidence
 
-Resolve each instrument in the catalogue. Keep Apple common stock (`CS_AAPL`) separate from tokenized Apple (`AAPLX`). Match each requested symbol against returned rows and report the last available bar in UTC. Account for stock exchange sessions and the FX trading week. Check price, trend and RSI on comparable intervals. Exclude crypto on-chain measures from equity analysis. FX volume can be zero or unavailable, so omit volume, OBV, VWMA, supply and market-cap rankings for FX.
+Match both `symbol` and `assetType` against catalogue and result rows. A shared ticker can default to the stock. For the Amp token select `AMP` with `assetType: ["CRYPTO"]`. Keep Apple stock (`AAPL`, `STOCKS`) separate from tokenized Apple (`AAPLX`). Check forex coverage with a dedicated `["FOREX"]` lookup.
 
-For a signal, report its detection time separately from the retrieval-time price, daily change and market cap. Some plans delay signals by 24 hours. For historical analysis use contemporaneous candles. An empty curated TA page means editorial coverage is missing. Continue with candles and indicators for the same ID. Distinguish editorial TA, stored AI setups and newly generated material.
+Compare completed candles at the same interval. Report the latest available bar in UTC and account for stock exchange sessions and the FX trading week. Request 1 to 20 indicator IDs as an array for one symbol with MCP history. Match each `analytics[]` entry by ID. Exclude crypto on-chain metrics for equities. FX volume can be zero or missing, so omit volume, OBV, VWMA, supply and market-cap rankings for FX.
+
+For signals, report the detection `timestamp`, saved `eventDetails.signalPrice` and crossed levels when available. Keep `lastPrice`, daily change and market cap with the retrieval time. Some plans delay access by 24 hours. If a saved price is missing, label it unavailable. A nearby candle provides context only.
+
+Curated technical analysis covers crypto. For stocks, forex or missing editorial coverage, continue with candles and indicators for the same instrument. Distinguish editorial content, stored AI setups and new generation.
 
 ## References
 
 - Read [references/sources.md](references/sources.md) for source boundaries.
-- Read [README.md](https://github.com/altfins-com/altfins-ai-skills/blob/v1.1.0/docs/validated-surfaces/README.md) for the checked-in CLI and MCP surface snapshots.
+- Read [README.md](https://github.com/altfins-com/altfins-ai-skills/blob/v1.2.0/docs/validated-surfaces/README.md) for the checked-in CLI and MCP surface snapshots.
 - Read [references/mcp-anchors.md](references/mcp-anchors.md) for validated MCP facts.
 - Read [references/analysis-workflow.md](references/analysis-workflow.md) for a reusable analysis flow.
 - Read [references/synthesis-rules.md](references/synthesis-rules.md) for evidence and reasoning discipline.

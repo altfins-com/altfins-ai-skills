@@ -18,11 +18,11 @@ If any of these are missing, ask for them or clearly state the assumption.
 Map the question to one or more validated families:
 
 - Screener for market-wide filtering and idea generation
-- Technical Analysis for curated setup views
+- Technical Analysis for curated crypto views
 - OHLCV Data for price structure and candle history
 - Analytics History for indicator or metric time series
 - Signal Feed for recent signal-driven triggers
-- News or Calendar Events for context
+- News or Calendar Events for crypto context
 
 ## Step 3: Gather evidence in layers
 
@@ -53,4 +53,4 @@ Preferred output sections:
 
 ## Compare across sessions
 
-Resolve canonical IDs first. Retrieve the last available OHLCV observation and indicator window separately for each instrument. Align overlapping sessions or report the differing bar dates. Document which instruments and fields a mixed snapshot supplied. Use historical candles for prices at signal detection. Label feed delay and quote retrieval time explicitly.
+Resolve each symbol and market first. Retrieve the last available OHLCV observation and indicator window for each instrument. Align overlapping sessions or report the differing bar dates. Document which instruments and fields a mixed snapshot supplied. Use the saved `eventDetails.signalPrice` for the detection quote. If absent, label it missing and use historical candles only as context. Label feed delay and quote retrieval time explicitly.

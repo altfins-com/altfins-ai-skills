@@ -4,17 +4,18 @@ Usage:
   af signals list [flags]
 
 Flags:
-      --direction string   Signal direction: BULLISH or BEARISH
-      --filter string      JSON filter or @path/to/filter.json
-      --from string        From date/datetime
-  -h, --help               help for list
-      --page int           Zero-based page index
-      --signals string     Comma-separated signal keys
-      --size int           Page size
-      --sort stringArray   Sort expressions (repeatable)
-      --stdin-json         Read filter JSON from stdin
-      --symbols string     Comma-separated symbol list
-      --to string          To date/datetime
+      --asset-type strings   Filter by crypto, stocks or forex (comma-separated or repeated)
+      --direction string     Signal direction: BULLISH or BEARISH
+      --filter string        JSON filter or @path/to/filter.json
+      --from string          From date/datetime
+  -h, --help                 help for list
+      --page int             Zero-based page index
+      --signals string       Comma-separated signal keys
+      --size int             Page size
+      --sort stringArray     Sort expressions (repeatable)
+      --stdin-json           Read filter JSON from stdin
+      --symbols string       Comma-separated symbol list
+      --to string            To date/datetime
 
 Global Flags:
       --dry-run         Show the API request without executing it

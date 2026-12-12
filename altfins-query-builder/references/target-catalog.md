@@ -1,12 +1,12 @@
 # Target Catalog
 
-Reviewed on 19 November 2026.
+Reviewed on 12 December 2026.
 
 This file maps common user intents to validated altFINS-facing target families.
 
 Reference snapshots:
-- [commands.json](https://github.com/altfins-com/altfins-ai-skills/blob/v1.1.0/docs/validated-surfaces/cli/commands.json)
-- [documented-surface.json](https://github.com/altfins-com/altfins-ai-skills/blob/v1.1.0/docs/validated-surfaces/mcp/documented-surface.json)
+- [commands.json](https://github.com/altfins-com/altfins-ai-skills/blob/v1.2.0/docs/validated-surfaces/cli/commands.json)
+- [documented-surface.json](https://github.com/altfins-com/altfins-ai-skills/blob/v1.2.0/docs/validated-surfaces/mcp/documented-surface.json)
 
 ## Beginner-Facing Category Layer
 
@@ -95,13 +95,19 @@ Stay interface-neutral if:
 
 ## Setup and discovery routes
 
-| Requested evidence | CLI v1.2.0 or connected MCP capability |
+| Requested evidence | CLI v1.3.0 or connected MCP capability |
 | --- | --- |
-| Instrument identity | `af refs symbols --search Apple` or discovered `symbols_getAvailableSymbols` |
+| Instrument identity | `af refs symbols --asset-type stocks --search Apple` or discovered `symbols_getAvailableSymbols` with `assetType: ["STOCKS"]` |
 | Provider screener strategy | `af markets preset --preset TYPE`. Discover names through `screener_getPresetFilterTypes` when present. |
-| Curated editorial technical analysis | `af ta list --symbol BTC` |
+| Curated crypto technical analysis | `af ta list --symbol BTC` |
 | Previously generated setup and report | `af setups list`, then `af setups report --id ID` (one API credit) |
-| New AI setup for a supported coin | `af setups generate --symbol SOL --dry-run`. Obtain authorization to consume a monthly AI prompt before execution. |
-| Crypto chart patterns | `af patterns list --symbol BTC`. Coverage depends on the plan and interval. |
+| New AI setup for crypto, stocks or forex | `af setups generate --asset-type stocks --symbol NVDA --dry-run`. Obtain authorization to consume one monthly AI prompt. Follow a pending result by report ID. |
+| Chart patterns for crypto, stocks or forex | `af patterns list --asset-type stocks --symbol NVDA --stage BREAKOUT --direction BUY`. Coverage depends on the plan and interval. |
 
-The native MCP catalogue on 19 November had no chart-pattern or AI generation tool. REST news accepts date bounds. The discovered MCP crypto news tool supports symbol keywords and source filters.
+The native MCP catalogue on 12 December had no chart-pattern or AI setup tool. REST news accepts date bounds. The discovered MCP crypto news tool supports symbol keywords and source filters.
+
+## Choosing the right observation
+
+- For 1 to 20 historical indicators on one instrument use `af analytics history --asset-type stocks --symbol NVDA --type RSI14,SMA50 --interval DAILY`. The discovered MCP `analytics_getHistoryData` takes `analyticsType: ["RSI14","SMA50"]`. Its latest-value counterpart takes one ID as a string.
+- For a completed bar, use OHLCV history with inclusive UTC bounds. For the latest candle use `af ohlcv snapshot` with explicit symbols. A snapshot can include an open candle or the last completed candle outside trading hours.
+- For a signal-time price request, retain `timestamp`, `eventDetails.signalPrice` and any `eventDetails.levels`. Signal bounds are exclusive. If saved data is absent, mark it missing. The retrieval-time `lastPrice` answers a different question.

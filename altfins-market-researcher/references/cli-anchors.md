@@ -1,11 +1,11 @@
 # Validated CLI Anchors
 
-Validated against CLI v1.2.0 on 19 November 2026.
+Validated against CLI v1.3.0 on 12 December 2026.
 
 Primary snapshot files:
-- [commands.json](https://github.com/altfins-com/altfins-ai-skills/blob/v1.1.0/docs/validated-surfaces/cli/commands.json)
-- [manifest.json](https://github.com/altfins-com/altfins-ai-skills/blob/v1.1.0/docs/validated-surfaces/cli/manifest.json)
-- [af-help.txt](https://github.com/altfins-com/altfins-ai-skills/blob/v1.1.0/docs/validated-surfaces/cli/af-help.txt)
+- [commands.json](https://github.com/altfins-com/altfins-ai-skills/blob/v1.2.0/docs/validated-surfaces/cli/commands.json)
+- [manifest.json](https://github.com/altfins-com/altfins-ai-skills/blob/v1.2.0/docs/validated-surfaces/cli/manifest.json)
+- [af-help.txt](https://github.com/altfins-com/altfins-ai-skills/blob/v1.2.0/docs/validated-surfaces/cli/af-help.txt)
 
 ## Official source
 
@@ -57,7 +57,7 @@ From the checked-in `commands.json` snapshot:
 | `af analytics history` | `POST` | `/api/v2/public/analytics/search-requests` |
 | `af analytics types` | `GET` | `/api/v2/public/analytics/types` |
 | `af ohlcv history` | `POST` | `/api/v2/public/ohlcv/history-requests` |
-| `af ohlcv snapshot` | `POST` | `/api/v2/public/ohlcv/snapshot-requests` |
+| `af ohlcv snapshot` | `GET` | `/api/v2/public/ohlcv/snapshot-requests` |
 | `af signals list` | `POST` | `/api/v2/public/signals-feed/search-requests` |
 | `af signals keys` | `GET` | `/api/v2/public/signals-feed/signal-keys` |
 | `af news list` | `POST` | `/api/v2/public/news-summary/search-requests` |
@@ -81,7 +81,8 @@ The checked-in help snapshots confirm these common flag families:
 - `--coin-type`
 - `--categories`
 - `--trading-type` and `--exchange` take one value each
-- `--asset-class stock|forex` resolves the catalogue universe
+- `--asset-type` selects crypto, stocks, forex or a comma-separated combination
+- `--asset-class stock|forex` is the legacy option for catalogue scans. It resolves the matching symbols before searching. Choose only one of `--asset-type`, `--asset-class` or `assetType` in a CLI filter.
 - `--percent-down-from-ath`
 - `--ath-before`
 - `--ath-after`
@@ -102,6 +103,7 @@ The checked-in help snapshots confirm these common flag families:
 
 ### `af signals list`
 
+- `--asset-type`
 - `--direction`
 - `--signals`
 - `--symbols`
@@ -112,13 +114,22 @@ The checked-in help snapshots confirm these common flag families:
 
 ### `af analytics history`
 
+- `--asset-type`
 - `--symbol`
-- `--type`
+- `--type` accepts 1 to 20 IDs separated by commas or supplied with repeated flags
 - `--interval`
 - `--from`
 - `--to`
 - `--filter`
 - `--stdin-json`
+
+### Additional market filters
+
+- `af refs symbols --asset-type forex` looks up forex directly. Search by name or ticker with `--search`.
+- `af markets preset`, `af tui markets` and `af tui signals` accept `--asset-type`. The two interactive commands do not support `--dry-run`.
+- `af ohlcv snapshot` takes `--symbols`, `--interval` and `--asset-type` as GET query parameters.
+- `af patterns list` supports `--asset-type`, `--pattern-type`, `--stage` and `--direction`.
+- `af setups list` and `af setups generate` cover crypto, stocks and forex. Check the current plan and stored results first.
 
 ## Safe Usage Guidance
 

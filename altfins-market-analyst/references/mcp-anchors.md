@@ -1,9 +1,9 @@
 # Validated MCP Anchors
 
-Documentation and authenticated native discovery reviewed on 19 November 2026.
+Documentation and native discovery reviewed on 12 December 2026.
 
 Primary snapshot file:
-- [documented-surface.json](https://github.com/altfins-com/altfins-ai-skills/blob/v1.1.0/docs/validated-surfaces/mcp/documented-surface.json)
+- [documented-surface.json](https://github.com/altfins-com/altfins-ai-skills/blob/v1.2.0/docs/validated-surfaces/mcp/documented-surface.json)
 
 ## Official source
 
@@ -51,6 +51,7 @@ These names are safe to use as high-level categories. They are not a substitute 
 The documented surface snapshot currently includes setup guidance for:
 
 - Claude Desktop
+- Claude Code
 - VS Code (GitHub Copilot)
 - Microsoft Copilot Studio
 
@@ -63,6 +64,24 @@ The documented surface snapshot currently includes setup guidance for:
 
 ## Observed tools
 
-Use `symbols_getAvailableSymbols` for catalogue search and `screener_getPresetFilterTypes` for preset metadata when the current connection exposes them. `analytics_getAllLatestHistoryData`, `news_getCryptoNewsSources` and `news_getCryptoNewsMessages` provide latest metrics, news sources and richer crypto-news filters. Calendar accepts explicit symbol CSV. Portfolio is an opt-in account read. This capture contained no chart-pattern or AI setup tool. Consult the [dated input schemas](https://github.com/altfins-com/altfins-ai-skills/blob/v1.1.0/docs/validated-surfaces/mcp/tools-list.json).
+Eight of the 16 [observed tools](https://github.com/altfins-com/altfins-ai-skills/blob/v1.2.0/docs/validated-surfaces/mcp/tools-list.json) accept `assetType` as an array of uppercase strings. Use `["CRYPTO"]`, `["STOCKS"]` or `["FOREX"]` to resolve a shared ticker. Use the symbol returned by the connected catalogue.
+
+| Tool | Inputs and scope |
+| --- | --- |
+| `symbols_getAvailableSymbols` | Search with `quickSearch` and a market. Verify the name and asset type. |
+| `screener_getAltfinsScreenerData`, `screener_getAltfinsScreenerDataByPresetFilter` | For preset names, discover `screener_getPresetFilterTypes`. |
+| `ohlc_getHistoryData`, `ohlc_getLatestData` | History requires `symbol`, `from` and `to`. Latest takes `symbols` and can include a forming candle. |
+| `analytics_getHistoryData`, `analytics_getAllLatestHistoryData` | History takes an `analyticsType` array even for one ID. Latest takes a single string. Discover IDs with `analytics_getAnalyticsTypes`. |
+| `signal_feed_data` | Provide `signals`. Keep saved observations separate from current quotes. |
+
+Example history arguments for one completed stock candle with two indicators
+
+```json
+{"symbol":"NVDA","assetType":["STOCKS"],"timeInterval":"DAILY","analyticsType":["RSI14","SMA50"],"size":1}
+```
+
+In `analytics[]`, use `value` for formatted text and `rawValue` for calculations. Percentages are fractions. An entry with only `id` and `name` has no observation. A saved zero is valid. Read `SUPPORT_RESISTANCE` from `candleEnd`, `supports` and `resistances`.
+
+Editorial technical analysis, news, calendar and portfolio cover crypto. Use `news_getCryptoNewsSources` and `news_getCryptoNewsMessages` for news source discovery and filters. Calendar accepts symbol CSV. Portfolio is an opt-in account read. This capture contained no chart-pattern or AI setup tool.
 
 Direct clients use an API key. The hosted OAuth connectors for Claude and ChatGPT were described as in review on the observation date.

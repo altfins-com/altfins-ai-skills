@@ -1,0 +1,24 @@
+Find crypto, stock and forex chart patterns (plan-dependent coverage)
+
+Usage:
+  af patterns list [flags]
+
+Flags:
+      --asset-type strings    Filter by crypto, stocks or forex (comma-separated or repeated)
+      --direction string      BUY or SELL
+      --filter string         JSON filter or @path/to/filter.json
+  -h, --help                  help for list
+      --interval string       Candle interval
+      --page int              Zero-based page index
+      --pattern-type string   CHART_PATTERNS, FIBONACCI_PATTERNS, KEY_LEVELS, CONSECUTIVE_CANDLES or BIG_MOVEMENT
+      --size int              Page size
+      --sort stringArray      Sort expressions (repeatable)
+      --stage string          EMERGING, BREAKOUT, APPROACH or COMPLETED
+      --stdin-json            Read filter JSON from stdin
+      --symbol string         Symbol, e.g. BTC, NVDA or EUR/USD
+
+Global Flags:
+      --dry-run         Show the API request without executing it
+      --fields string   Comma-separated output field selection
+      --no-color        Disable ANSI color output
+  -o, --output string   Output format: table, json, jsonl, csv (default "table")

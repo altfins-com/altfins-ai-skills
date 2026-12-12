@@ -67,14 +67,16 @@ Do not force everything into flags if the query shape is clearly better expresse
 
 ## Instrument discovery and export
 
-Check `af --version` and `af commands -o json` before choosing flags. CLI 1.2.0 supports `refs symbols --search` and `markets search --asset-class`. On older binaries, inspect `af refs symbols -o json` and use confirmed IDs with existing history commands. Keep the UTC window, interval, sort order, source, retrieval time and missing IDs with the export.
+Check `af --version` and `af commands -o json` before choosing flags. Use CLI 1.3.0 or later for market selection, GET snapshots and multi-indicator history. Verify both `symbol` and `assetType` on returned rows. The same ticker can identify different instruments. For the Amp token use `--symbol AMP --asset-type crypto`. For forex, check `af refs symbols --asset-type forex` separately. The live REST service accepted `FX_EURUSD` where `EUR/USD` failed.
 
-A stock or forex scan sends the full catalogue selection before server sorting and pagination. The regular screener charges by symbol count even for a one-row result. Restrict the universe to explicit IDs when the request concerns only those instruments. Use stored setups for a lookup. Generation is a separately confirmed, billed action.
+Request 1 to 20 indicators for one instrument with `af analytics history --type RSI14,SMA50`. Export JSON to retain nested `analytics[]` entries. For signals, keep the saved price at detection separate from the latest quote. Save the UTC window, interval, sort order, source, retrieval time and missing IDs with the export.
+
+Restrict screeners and snapshots to explicit symbols for a shortlist. Check the page size and indicator count before requesting history. Use stored setups for lookups. A new generation consumes a monthly prompt even on reuse. Preview with `--dry-run` and require explicit authorization before `--yes`.
 
 ## References
 
 - Read [references/sources.md](references/sources.md) for source boundaries.
-- Read [README.md](https://github.com/altfins-com/altfins-ai-skills/blob/v1.1.0/docs/validated-surfaces/README.md) for the checked-in CLI and MCP surface snapshots.
+- Read [README.md](https://github.com/altfins-com/altfins-ai-skills/blob/v1.2.0/docs/validated-surfaces/README.md) for the checked-in CLI and MCP surface snapshots.
 - Read [references/cli-anchors.md](references/cli-anchors.md) for validated CLI surface details.
 - Read [references/request-patterns.md](references/request-patterns.md) for validated request-shaping rules.
 - Read [references/filter-body-guidance.md](references/filter-body-guidance.md) for conservative JSON-body planning guidance.

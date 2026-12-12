@@ -121,4 +121,8 @@ Suggested Follow-Up Checks
 
 ## Apple outlook and mixed coverage
 
-If curated TA returns zero rows for `CS_AAPL`, name the gap and assess Apple using its own last completed stock candles and RSI14. If a mixed snapshot returns BTC and `FX_EURUSD` only, identify Apple as missing and date any historical Apple bar used alongside it. In the FX note preserve a supplied volume of zero and omit liquidity conclusions.
+Use completed candles and RSI14 for `AAPL` in `STOCKS`. Editorial TA covers crypto. If a mixed snapshot returns BTC and EUR/USD only, identify Apple as missing and date any historical Apple bar used alongside it. Preserve a supplied FX volume of zero and omit liquidity conclusions.
+
+## What was the quote at a breakout?
+
+Report the saved `eventDetails.signalPrice` as the quote observed at `timestamp`. List each `eventDetails.levels[]` side and price in crossing order. Report the latest quote with its own retrieval time. If the event has no saved quote, say that the exact detection price is unavailable. Neither a quote nor a crossed level proves a trade executed.

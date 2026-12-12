@@ -4,10 +4,11 @@
 
 - Research question:
 - Asset or asset set:
-- Canonical IDs, asset classes and covered sessions:
+- Catalogue symbols, asset types and covered sessions:
 - Interval, latest bar and retrieval time (UTC):
 - Requested IDs absent from this source:
-- Signal detection time and any plan delay:
+- Signal detection time, saved quote, matching levels and plan delay:
+- Latest quote and retrieval time (UTC):
 - Requested output:
 
 ## Validated Facts

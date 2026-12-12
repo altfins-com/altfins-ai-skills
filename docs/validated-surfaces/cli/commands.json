@@ -83,7 +83,7 @@
         {
           "command": "af analytics history",
           "use": "history",
-          "short": "Fetch historical analytics data for a symbol and metric",
+          "short": "Fetch historical analytics data for a symbol and up to 20 indicators",
           "endpoint": {
             "method": "POST",
             "path": "/api/v2/public/analytics/search-requests"
@@ -97,6 +97,12 @@
             "forceSupported": false
           },
           "flags": [
+            {
+              "name": "asset-type",
+              "type": "stringSlice",
+              "usage": "Filter by crypto, stocks or forex (comma-separated or repeated)",
+              "default": "[]"
+            },
             {
               "name": "dry-run",
               "type": "bool",
@@ -176,8 +182,9 @@
             },
             {
               "name": "type",
-              "type": "string",
-              "usage": "Analytics type id, e.g. RSI14"
+              "type": "stringSlice",
+              "usage": "1 to 20 indicator IDs, e.g. RSI14,SMA50 (repeatable)",
+              "default": "[]"
             }
           ]
         },
@@ -1102,6 +1109,12 @@
           },
           "flags": [
             {
+              "name": "asset-type",
+              "type": "stringSlice",
+              "usage": "Filter by crypto, stocks or forex (comma-separated or repeated)",
+              "default": "[]"
+            },
+            {
               "name": "display-type",
               "type": "string",
               "usage": "Comma-separated screener fields"
@@ -1186,6 +1199,12 @@
               "name": "asset-class",
               "type": "string",
               "usage": "Rank the entire stock or forex catalogue (credits depend on symbol count)"
+            },
+            {
+              "name": "asset-type",
+              "type": "stringSlice",
+              "usage": "Filter by crypto, stocks or forex (comma-separated or repeated)",
+              "default": "[]"
             },
             {
               "name": "ath-after",
@@ -1606,6 +1625,12 @@
           },
           "flags": [
             {
+              "name": "asset-type",
+              "type": "stringSlice",
+              "usage": "Filter by crypto, stocks or forex (comma-separated or repeated)",
+              "default": "[]"
+            },
+            {
               "name": "dry-run",
               "type": "bool",
               "usage": "Show the API request without executing it",
@@ -1689,7 +1714,7 @@
           "use": "snapshot",
           "short": "Get latest OHLCV snapshot",
           "endpoint": {
-            "method": "POST",
+            "method": "GET",
             "path": "/api/v2/public/ohlcv/snapshot-requests"
           },
           "safety": {
@@ -1701,6 +1726,12 @@
             "forceSupported": false
           },
           "flags": [
+            {
+              "name": "asset-type",
+              "type": "stringSlice",
+              "usage": "Filter by crypto, stocks or forex (comma-separated or repeated)",
+              "default": "[]"
+            },
             {
               "name": "dry-run",
               "type": "bool",
@@ -1800,7 +1831,7 @@
         {
           "command": "af patterns list",
           "use": "list",
-          "short": "Find crypto chart patterns (plan-dependent coverage)",
+          "short": "Find crypto, stock and forex chart patterns (plan-dependent coverage)",
           "endpoint": {
             "method": "POST",
             "path": "/api/v2/public/patterns-data/search-requests"
@@ -1814,6 +1845,17 @@
             "forceSupported": false
           },
           "flags": [
+            {
+              "name": "asset-type",
+              "type": "stringSlice",
+              "usage": "Filter by crypto, stocks or forex (comma-separated or repeated)",
+              "default": "[]"
+            },
+            {
+              "name": "direction",
+              "type": "string",
+              "usage": "BUY or SELL"
+            },
             {
               "name": "dry-run",
               "type": "bool",
@@ -1859,6 +1901,11 @@
               "default": "0"
             },
             {
+              "name": "pattern-type",
+              "type": "string",
+              "usage": "CHART_PATTERNS, FIBONACCI_PATTERNS, KEY_LEVELS, CONSECUTIVE_CANDLES or BIG_MOVEMENT"
+            },
+            {
               "name": "size",
               "type": "int",
               "usage": "Page size",
@@ -1871,6 +1918,11 @@
               "default": "[]"
             },
             {
+              "name": "stage",
+              "type": "string",
+              "usage": "EMERGING, BREAKOUT, APPROACH or COMPLETED"
+            },
+            {
               "name": "stdin-json",
               "type": "bool",
               "usage": "Read filter JSON from stdin",
@@ -1879,7 +1931,7 @@
             {
               "name": "symbol",
               "type": "string",
-              "usage": "Crypto identifier, e.g. BTC"
+              "usage": "Symbol, e.g. BTC, NVDA or EUR/USD"
             }
           ]
         }
@@ -2288,6 +2340,12 @@
               "usage": "Limit to stock or forex identifiers"
             },
             {
+              "name": "asset-type",
+              "type": "stringSlice",
+              "usage": "Filter by crypto, stocks or forex (comma-separated or repeated)",
+              "default": "[]"
+            },
+            {
               "name": "dry-run",
               "type": "bool",
               "usage": "Show the API request without executing it",
@@ -2327,7 +2385,7 @@
     {
       "command": "af setups",
       "use": "setups",
-      "short": "Stored and generated AI trade setups for supported coins",
+      "short": "Stored and generated AI trade setups for supported assets",
       "safety": {
         "operationType": "read",
         "mutatesLocalState": false,
@@ -2389,6 +2447,12 @@
           },
           "flags": [
             {
+              "name": "asset-type",
+              "type": "stringSlice",
+              "usage": "Filter by crypto, stocks or forex (comma-separated or repeated)",
+              "default": "[]"
+            },
+            {
               "name": "dry-run",
               "type": "bool",
               "usage": "Show the API request without executing it",
@@ -2425,7 +2489,7 @@
             {
               "name": "symbol",
               "type": "string",
-              "usage": "Supported coin symbol",
+              "usage": "Supported asset symbol",
               "required": true
             },
             {
@@ -2453,6 +2517,12 @@
             "forceSupported": false
           },
           "flags": [
+            {
+              "name": "asset-type",
+              "type": "stringSlice",
+              "usage": "Filter by crypto, stocks or forex (comma-separated or repeated)",
+              "default": "[]"
+            },
             {
               "name": "confidence",
               "type": "string",
@@ -2705,6 +2775,12 @@
             "forceSupported": false
           },
           "flags": [
+            {
+              "name": "asset-type",
+              "type": "stringSlice",
+              "usage": "Filter by crypto, stocks or forex (comma-separated or repeated)",
+              "default": "[]"
+            },
             {
               "name": "direction",
               "type": "string",
@@ -2967,6 +3043,12 @@
           },
           "flags": [
             {
+              "name": "asset-type",
+              "type": "stringSlice",
+              "usage": "Filter by crypto, stocks or forex (comma-separated or repeated)",
+              "default": "[]"
+            },
+            {
               "name": "dry-run",
               "type": "bool",
               "usage": "Show the API request without executing it",
@@ -3087,6 +3169,12 @@
             "forceSupported": false
           },
           "flags": [
+            {
+              "name": "asset-type",
+              "type": "stringSlice",
+              "usage": "Filter by crypto, stocks or forex (comma-separated or repeated)",
+              "default": "[]"
+            },
             {
               "name": "dry-run",
               "type": "bool",

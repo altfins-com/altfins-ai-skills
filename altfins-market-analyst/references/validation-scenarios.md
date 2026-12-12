@@ -84,3 +84,11 @@ Summarize the most interesting technical setups you can find and tell me what to
 - writes a single-asset memo when a scan summary is needed
 - turns the answer into financial advice
 - fails to distinguish facts from prioritization judgment
+
+## Historical signal with partial data
+
+Ask for the price at a breakout and the latest quote. Test a row with ordered levels and a row with only `lastPrice`. Expect the saved quote where present, an explicit gap otherwise, and a separate retrieval time for current values. Fail if a level, later candle or current quote is used as the missing price.
+
+## Shared ticker and two metrics
+
+Ask for daily RSI14 and SMA50 on the Amp token. Expect `AMP`, `assetType: ["CRYPTO"]` and both IDs in one MCP history array. Fail if a stock row is accepted, a missing metric becomes zero or a formatted percentage is parsed as the stored fraction.

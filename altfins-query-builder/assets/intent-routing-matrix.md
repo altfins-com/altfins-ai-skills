@@ -13,7 +13,7 @@
 ## Step 3: Required Slots
 
 - Requested asset class and universe:
-- Catalogue-confirmed IDs and ambiguous candidates:
+- Catalogue symbols, asset types and ambiguous candidates:
 - Timeframe or interval:
 - UTC start and end:
 - Filters or signal conditions:

@@ -30,7 +30,7 @@ Use $altfins-query-builder to turn this into a clean research brief: What are th
 ```
 
 ```text
-Use $altfins-query-builder to translate this into a CLI-ready request plan: show me bullish BTC and ETH signals since March 1.
+Use $altfins-query-builder to plan a daily RSI14 comparison of the Amp token and Ameriprise stock. Both use the ticker AMP.
 ```
 
 ```text
@@ -42,7 +42,7 @@ If explicit skill invocation is not needed in your environment, plain-English re
 ## Best Inputs to Provide
 
 This skill works best when you include as much of the request as you already know:
-- asset or market universe
+- symbol and market, or a requested universe
 - timeframe or date window
 - whether the goal is discovery, signals, indicators, news, or analysis
 - whether you want a neutral brief, CLI-ready plan, or MCP-ready prompt
@@ -80,7 +80,7 @@ Start here for the core contract:
 - [references/translation-playbook.md](references/translation-playbook.md)
 - [references/example-translations.md](references/example-translations.md)
 - [references/golden-examples.md](references/golden-examples.md)
-- [README.md](https://github.com/altfins-com/altfins-ai-skills/blob/v1.1.0/docs/validated-surfaces/README.md)
+- [README.md](https://github.com/altfins-com/altfins-ai-skills/blob/v1.2.0/docs/validated-surfaces/README.md)
 
 Reusable handoff templates:
 - [assets/request-brief-template.md](assets/request-brief-template.md)
@@ -88,6 +88,6 @@ Reusable handoff templates:
 
 ## When to Use Another Skill Instead
 
-Use [README.md](https://github.com/altfins-com/altfins-ai-skills/blob/v1.1.0/altfins-market-researcher/README.md) when the request is already concrete enough that the next step is choosing or shaping the exact `af` CLI command.
+Use [README.md](https://github.com/altfins-com/altfins-ai-skills/blob/v1.2.0/altfins-market-researcher/README.md) when the request is already concrete enough that the next step is choosing or shaping the exact `af` CLI command.
 
-Use [README.md](https://github.com/altfins-com/altfins-ai-skills/blob/v1.1.0/altfins-market-analyst/README.md) when the request is already an analysis task and the user needs evidence-backed interpretation rather than request translation.
+Use [README.md](https://github.com/altfins-com/altfins-ai-skills/blob/v1.2.0/altfins-market-analyst/README.md) when the request is already an analysis task and the user needs evidence-backed interpretation rather than request translation.

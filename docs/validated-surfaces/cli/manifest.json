@@ -1,7 +1,7 @@
 {
-  "validated_on": "2026-11-19",
-  "cli_version": "af version 1.2.0",
-  "cli_commit": "76aad235fd00eb2b2cb4ab094f4cf47bb90298af",
+  "validated_on": "2026-12-12",
+  "cli_version": "af version 1.3.0",
+  "cli_commit": "367a2884eeb2ea3328f8716f0f51855dc305d270",
   "top_level_command": "af",
   "top_level_children": [
     "analytics",

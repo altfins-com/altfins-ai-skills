@@ -21,9 +21,10 @@
   ],
   "documented_client_setups": [
     "Claude Desktop",
+    "Claude Code",
     "VS Code (GitHub Copilot)",
     "Microsoft Copilot Studio"
   ],
-  "note": "See tools-list.json for observed tools and input schemas. Discover tools on the current connection.",
-  "validated_on": "2026-11-19"
+  "note": "Screeners, candles, indicators and signals cover crypto, stocks and forex. Editorial technical analysis, news, calendar and portfolio cover crypto. Check tools-list.json and discover the tools on the current connection.",
+  "validated_on": "2026-12-12"
 }

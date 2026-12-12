@@ -81,14 +81,16 @@ After choosing a beginner-facing category:
 
 ## Resolve the requested instrument
 
-Record the requested asset class, canonical IDs, universe, interval, UTC window and downstream capability. Use `af refs symbols --search Apple` or the discovered `symbols_getAvailableSymbols` tool. An unspecified Apple investment may mean Apple Inc. (`CS_AAPL`) or a token such as `AAPLX`. Present the catalogue matches when the exposure matters. Resolve EUR/USD to `FX_EURUSD` and carry the exact IDs into the handoff.
+Record each catalogue `symbol` with its `assetType`, name, universe, interval, UTC window and downstream capability. Use `af refs symbols --search Apple` or the discovered `symbols_getAvailableSymbols` tool. Show common stock (`AAPL`, `STOCKS`) and tokenized exposure (`AAPLX`) when intent is ambiguous. For a shared ticker such as `AMP`, specify the market explicitly. Check forex separately with `af refs symbols --asset-type forex` and keep the pair ID accepted by the selected interface.
 
-Distinguish a provider-defined preset, curated technical analysis, a stored AI setup and a request to generate a new setup. Generation spends one monthly prompt and requires explicit authorization.
+Group 1 to 20 indicator IDs per symbol, interval and window. For signals, distinguish the saved quote at detection from the latest quote. Specify whether the user wants completed candles or a latest snapshot.
+
+Distinguish provider presets, crypto editorial analysis, chart patterns and stored AI setups. Patterns and AI setups support crypto, stocks and forex through the CLI. Generation spends one monthly prompt even on reuse and requires explicit authorization.
 
 ## References
 
 - Read [references/sources.md](references/sources.md) for source boundaries.
-- Read [README.md](https://github.com/altfins-com/altfins-ai-skills/blob/v1.1.0/docs/validated-surfaces/README.md) for the checked-in CLI and MCP surface snapshots.
+- Read [README.md](https://github.com/altfins-com/altfins-ai-skills/blob/v1.2.0/docs/validated-surfaces/README.md) for the checked-in CLI and MCP surface snapshots.
 - Read [references/target-catalog.md](references/target-catalog.md) for validated target mappings.
 - Read [references/intent-taxonomy.md](references/intent-taxonomy.md) for beginner-facing categories and routing rules.
 - Read [references/translation-playbook.md](references/translation-playbook.md) for a reusable translation flow.

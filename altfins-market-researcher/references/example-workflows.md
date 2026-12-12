@@ -1,6 +1,6 @@
 # Example Workflows
 
-Validated on April 11, 2026.
+Reviewed against CLI v1.3.0 on 12 December 2026.
 
 This file provides example command patterns for `altfins-market-researcher`.
 
@@ -13,6 +13,16 @@ These examples are grounded in:
 - the observed command metadata from `af commands -o json`
 
 ## Command family examples
+
+### Ticker and market lookup
+
+```bash
+af refs symbols --asset-type crypto --search AMP -o json
+af refs symbols --asset-type stocks --search AMP -o json
+af refs symbols --asset-type forex -o json
+```
+
+Confirm the name, symbol and market before querying history. If the combined REST catalogue omits forex, CLI v1.3.0 fetches it separately. The CLI resolves `EUR/USD` against the forex catalogue. Use compact `EURUSD` only with `--asset-type forex`. An explicit `FX_EURUSD` skips the lookup. A dry run previews the expected ID without verifying it.
 
 ### Market scan
 
@@ -43,7 +53,7 @@ Use when the user wants recent signal feed events filtered by direction and time
 #### Simple flags version
 
 ```bash
-af signals list --direction BULLISH --from 2026-03-01
+af signals list --asset-type stocks --symbols NVDA --direction BULLISH --size 5 --fields symbol,timestamp,eventKind,signalPrice,levels,lastPrice -o json
 ```
 
 #### Body-planning version
@@ -54,19 +64,24 @@ Use af signals list with --filter or --stdin-json when the request combines mult
 
 ### Analytics history lookup
 
-Use when the user wants historical values for a specific indicator or metric.
+Request several indicators on the same completed candles for one instrument.
 
 #### Simple flags version
 
 ```bash
-af analytics history --symbol BTC --type RSI14 --interval DAILY --from 2026-03-01 --to 2026-03-18
+af analytics history --asset-type stocks --symbol NVDA --type RSI14,SMA50 --interval DAILY --size 50 -o json
 ```
 
-#### Body-planning version
+This page costs one API credit for 50 candles and two indicators. Keep the `analytics[]` entries with each candle's UTC open time. Increase the page size to 100 for two credits.
 
-```text
-Stay flag-first for normal one-symbol one-metric history lookups. Only move to --filter or --stdin-json planning when the request clearly exceeds that direct pattern.
+### Cross-market snapshot and stock patterns
+
+```bash
+af ohlcv snapshot --asset-type stocks,forex --symbols NVDA,EUR/USD --interval DAILY -o json
+af patterns list --asset-type stocks --symbol NVDA --pattern-type CHART_PATTERNS --stage BREAKOUT --direction BUY --size 5 -o json
 ```
+
+Use history when a completed candle is required. A pattern direction describes the observed pattern and provides no authorization to place an order.
 
 ### OHLCV history export
 
@@ -102,11 +117,7 @@ Use when the user wants recent news summaries in a date window.
 af news list --from 2026-03-01 --to 2026-03-18
 ```
 
-#### Body-planning version
-
-```text
-Use af news list with --filter or --stdin-json only when the date window alone is not enough and the query shape needs a richer request body. If the exact body keys are not validated for the task, describe the body plan instead of fabricating it.
-```
+REST summaries accept date bounds only. For source or symbol-keyword filters, check whether the connected MCP server exposes crypto news search.
 
 ## Safe wrapper patterns
 

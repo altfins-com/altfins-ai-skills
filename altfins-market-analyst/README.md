@@ -26,7 +26,7 @@ In an agent environment that supports skills, the clearest path is to invoke it 
 Example prompts:
 
 ```text
-Use $altfins-market-analyst to assess the current technical outlook for BTC.
+Use $altfins-market-analyst to compare the saved quote at the latest NVDA stock breakout with the current price. Flag missing data.
 ```
 
 ```text
@@ -42,7 +42,7 @@ If your agent environment does not require explicit skill names, you can still a
 ## Best Inputs to Provide
 
 This skill works best when you include at least some of these details:
-- asset or asset list, such as `BTC`, `ETH`, or `SOL`
+- symbol and market, such as BTC in crypto, NVDA in stocks or EUR/USD in forex
 - timeframe or time horizon
 - whether you want a single-asset view, comparison, or scan
 - desired output style, such as short outlook or structured memo
@@ -69,7 +69,7 @@ This skill is analytical, not advisory. It should help the user understand the s
 
 - **altFINS CLI (`af`)**: optional. It can strengthen this skill with live CLI evidence and export-friendly research steps, but it is not required to use `altfins-market-analyst`. See [altfins-cli](https://github.com/altfins-com/altfins-cli).
 - **`altfins-market-researcher`**: use this next when you need exact `af` commands, filters, or output formats.
-- **`altfins-query-builder`**: use this first when the user starts with a vague crypto idea and the request still needs to be structured.
+- Use **`altfins-query-builder`** first to clarify the instrument, market and research question.
 
 ## Recommended Reading Inside This Skill
 
@@ -86,6 +86,6 @@ Reusable output templates:
 
 ## When to Use Another Skill Instead
 
-Use [README.md](https://github.com/altfins-com/altfins-ai-skills/blob/v1.1.0/altfins-market-researcher/README.md) when you need actual `af` CLI commands, export formats, or repeatable research workflows.
+Use [README.md](https://github.com/altfins-com/altfins-ai-skills/blob/v1.2.0/altfins-market-researcher/README.md) when you need actual `af` CLI commands, export formats, or repeatable research workflows.
 
-Use [README.md](https://github.com/altfins-com/altfins-ai-skills/blob/v1.1.0/altfins-query-builder/README.md) when the user starts with a vague plain-English request and the first job is to turn it into a clean structured brief or validated request plan.
+Use [README.md](https://github.com/altfins-com/altfins-ai-skills/blob/v1.2.0/altfins-query-builder/README.md) when the user starts with a vague plain-English request and the first job is to turn it into a clean structured brief or validated request plan.

@@ -5,6 +5,7 @@ Usage:
 
 Flags:
       --asset-class string                Rank the entire stock or forex catalogue (credits depend on symbol count)
+      --asset-type strings                Filter by crypto, stocks or forex (comma-separated or repeated)
       --ath-after string                  ATH date on or after this date/datetime
       --ath-before string                 ATH date on or before this date/datetime
       --categories string                 Comma-separated coin category filters

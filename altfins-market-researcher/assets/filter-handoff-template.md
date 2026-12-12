@@ -3,7 +3,7 @@
 ## Objective
 
 - User goal:
-- Asset class, universe and canonical IDs:
+- Catalogue symbols, asset types and requested universe:
 - CLI version, data source and retrieval time (UTC):
 - Interval, UTC window and sort order:
 - Missing instruments, fields or bars:

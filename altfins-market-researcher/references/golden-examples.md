@@ -95,7 +95,21 @@ Note:
 ## Daily EUR/USD RSI as CSV
 
 ```sh
-af analytics history --symbol FX_EURUSD --type RSI14 --interval DAILY --from 2026-11-09 --to 2026-11-18 --sort time,desc --fields symbol,time,value -o csv
+af analytics history --asset-type forex --symbol FX_EURUSD --type RSI14 --interval DAILY --from 2026-11-09 --to 2026-11-18 --sort time,desc --fields symbol,assetType,time,RSI14 -o csv
 ```
 
-This uses the forex pair. On CLI versions before 1.2.0 keep the canonical ID and verify or sort exported timestamps locally because comma-bearing sort expressions could split. A request for “highest-volume forex pairs” cannot be ranked from this feed. Ask whether a price- or RSI-based ranking would meet the research question.
+Use the forex catalogue to confirm the pair. A request for “highest-volume forex pairs” cannot be ranked from this feed. Ask whether a price- or RSI-based ranking would meet the research question.
+
+## Daily RSI and moving average for EUR/USD
+
+```sh
+af analytics history --asset-type forex --symbol FX_EURUSD --type RSI14,SMA50 --interval DAILY --size 30 -o json
+```
+
+This requests up to 30 completed candles. Keep the nested indicators by ID and record missing values. Use decimal `rawValue` for arithmetic and `value` for display.
+
+For a flat export, select the indicator IDs as columns.
+
+```sh
+af analytics history --asset-type forex --symbol FX_EURUSD --type RSI14,SMA50 --interval DAILY --size 30 --fields symbol,assetType,time,RSI14,SMA50 -o csv
+```

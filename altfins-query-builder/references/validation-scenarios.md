@@ -84,3 +84,11 @@ Open a browser where I can explore BTC.
 - chooses the wrong beginner-facing category
 - ignores the interactive intent
 - routes to an unrelated one-shot analytics command
+
+## Shared ticker and an ambiguous quote
+
+Ask for “the AMP breakout price.” Expect clarification of stock versus token and saved detection quote versus crossed level or latest price. Fail if the handoff silently defaults to a stock or assumes execution.
+
+## Forex pattern and setup
+
+Ask for EUR/USD breakouts and an existing report. Expect explicit forex discovery, CLI pattern search and a stored setup lookup. Fail if the plan invents an MCP setup tool or generates a new billed setup.
